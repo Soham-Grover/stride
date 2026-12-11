@@ -1,13 +1,10 @@
 import streamlit as st
-import tempfile
 from pypdf import PdfReader
 from agents.info_extractor_agent import *
 from agents.planner_agent import day_wise_plan_chain
 import datetime
 from datetime import date
 import time
-import json
-import pydantic
 from database import save_exam_plan, get_exam_plan, delete_plan
 
 from database import save_exam_plan

@@ -168,7 +168,10 @@ def get_email(userid):
     cursor = conn.cursor()
     cursor.execute("SELECT email FROM users WHERE user_id = ?", (userid,))
     row = cursor.fetchone()
-    return row[0]
+    conn.close()
+    return row[0] if row else None
+
+
 
 def save_exam_plan(user_id, subject_list, chapter_list, exam_dates, exam_dates_subjects, day_wise_plan):
     conn = get_connection()
@@ -296,11 +299,23 @@ def delete_plan(userid):
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute("""DELETE FROM exam_plans WHERE user_id = ?""", (userid,))
+    conn.commit()
+    conn.close()
 
-def change_user_info(userid, password, email, subjects, grade, board):
+def change_user_info(userid, email, subjects, grade, board):
     conn = get_connection()
     cursor = conn.cursor()
-    cursor.execute("")
+    cursor.execute("""UPDATE users SET email = ? WHERE user_id = ?""", (email, userid))
+    cursor.execute("""UPDATE student_profiles SET subjects = ?, grade = ?, board = ? WHERE user_id = ?""", (json.dumps(subjects), grade, board, userid))
+    conn.commit()
+    conn.close()
+
+def change_password(userid, password):
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute("""UPDATE users SET password_hash = ? WHERE user_id = ?""", (hash_password(password), userid))
+    conn.commit()
+    conn.close()
 
 
 if __name__ == "__main__":

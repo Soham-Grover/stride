@@ -1,11 +1,10 @@
 from dotenv import load_dotenv
-from langchain.agents import create_agent
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import PromptTemplate
-from langchain.tools import tool
 from pydantic import BaseModel, Field
 from typing import Dict, List
 
+load_dotenv()
 
 llm = ChatOpenAI(model="gpt-4o")
 

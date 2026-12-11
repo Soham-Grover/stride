@@ -2,7 +2,7 @@ from login_onboarding import login_onboarding
 import streamlit as st
 from login_onboarding import logout
 
-st.set_page_config(layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(layout="wide", initial_sidebar_state="collapsed", page_title="Stride")
 st.logo(
     "stride-nobg.png",
     size="large"
@@ -18,8 +18,6 @@ st.markdown("""
 }
 </style>
 """, unsafe_allow_html=True)
-
-st.set_page_config(page_title="Stride", layout="wide", initial_sidebar_state="collapsed")
 
 def load_css(file_name="styles.css"):
     try:

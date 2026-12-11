@@ -1,13 +1,6 @@
 import streamlit as st
-import time
-import math
-from database import get_quests, update_quest, delete_quest, add_quest, user_auth, get_xp, get_connection, get_task_stats, get_today_tasks
-from datetime import date, timedelta
-import json
 from pathlib import Path
 from database import *
-import sqlite3
-import datetime
 
 
 st.set_page_config(layout="wide")
@@ -116,7 +109,7 @@ with c4:
     with st.container(border=True):
         st.metric(
             "🎖️ Badges Earned",
-            f"{earned_badges}/8",
+            f"{earned_badges}/{len(badges)}",
             help="The number of achievement badges you have unlocked so far."
         )
 

@@ -36,6 +36,11 @@ def login_onboarding():
             "study_hours": 2,
         }
 
+    left, center, right = st.columns([3, 1.5, 3])
+
+    with center:
+        st.image("stride-nobg.png", use_container_width=True, width=200)
+
     # CASE 1: Logged in AND onboarding completed -> Redirect to Daily Dashboard
     if st.session_state.user["logged_in"] and st.session_state.user["onboarding"]:
         st.switch_page("pages/daily_dashboard.py")
@@ -96,17 +101,6 @@ def login_onboarding():
 
     # CASE 3: Not logged in -> Show Login & Sign Up tabs
     else:
-        st.markdown(
-            """
-            <div style="text-align: center; padding: 10px 0 20px 0;">
-                <h1 style="margin-bottom: 0; letter-spacing: 2px;">STRIDE</h1>
-                <p style="color: #94a3b8; font-size: 16px; margin-top: 4px;">
-                    From chaos to clocked-in.
-                </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
 
         login_tab, signup_tab = st.tabs(["Login", "Sign Up"])
 
@@ -119,8 +113,8 @@ def login_onboarding():
 
                 if submitted:
                     logged_in_userid = user_auth(username.strip(), password)
-                    logged_in_email = get_email(logged_in_userid)
                     if logged_in_userid:
+                        logged_in_email = get_email(logged_in_userid)
                         profile = get_student_profile(logged_in_userid)
                         st.session_state.user["logged_in"] = True
                         st.session_state.user["username"] = username.strip()

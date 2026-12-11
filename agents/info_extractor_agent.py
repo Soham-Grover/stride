@@ -1,10 +1,8 @@
 from dotenv import load_dotenv
-from langchain.agents import create_agent
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import PromptTemplate
-from langchain.tools import tool
 from pydantic import BaseModel, Field
-from typing import Dict, List
+from typing import List
 
 load_dotenv()
 
@@ -16,7 +14,7 @@ class SubjectChapters(BaseModel):
 
 class ExamDate(BaseModel):
     subject_name: str = Field(description="The name of the subject")
-    exam_date: str = Field(description="The date of the exam")
+    exam_date: str = Field(description="The date of the exam. Use the format example: 12/12/26")
 
 
 class SyllabusDatesheetExtractor(BaseModel):

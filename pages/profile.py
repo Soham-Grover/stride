@@ -1,11 +1,12 @@
-from email.policy import default
-
+from database import change_user_info, change_password
 import streamlit as st
 
 if "user" not in st.session_state or not st.session_state.user.get("logged_in"):
     st.warning("Please log in on the Home page first.")
     st.stop()
 
+
+user_id = st.session_state.user["user_id"]
 
 st.title("My Profile")
 st.header(f" 👤 {st.session_state.user['username']}", divider=True)
@@ -70,3 +71,10 @@ st.error("Critical Changes")
 new_password = st.text_input("Change Password", type="password")
 
 save_changes = st.button("Save Changes")
+
+if save_changes:
+    if new_password is not None:
+        change_password(user_id, new_password)
+    change_user_info(user_id, new_email, updated_subjects, new_grade, new_board)
+    st.balloons()
+    st.toast("Changes were saved!!!")
